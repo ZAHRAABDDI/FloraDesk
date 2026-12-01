@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "dev": "npx.cmd @tailwindcss/cli -i ./css/style.css -o ./css/output.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
