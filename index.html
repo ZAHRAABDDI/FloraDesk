@@ -255,6 +255,7 @@
             </div>
 
             <button
+              type="button"
               id="add-plant"
               class="bg-green-800 hover:bg-green-900 text-white rounded-xl px-5 py-3 font-semibold transition"
             >
@@ -299,6 +300,163 @@
             </div>
           </div>
 
+          <!-- Formulaire d'ajout -->
+          <form
+            id="form-plante"
+            class="hidden bg-white rounded-2xl p-5 border border-green-100 shadow-sm mb-6"
+          >
+            <div class="mb-4">
+              <label
+                for="inputNom"
+                class="block mb-2 text-sm font-medium text-green-800"
+              >
+                Nom de la plante :
+              </label>
+
+              <input
+                type="text"
+                id="inputNom"
+                name="name"
+                placeholder="Saisir le nom d'une plante..."
+                class="w-full rounded-lg border border-green-200 px-3 py-2 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <!-- Message d'erreur -->
+              <p id="nom-error" class="hidden text-red-600 text-sm mt-1"></p>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="category-plante"
+                class="block mb-2 text-sm font-medium text-green-800"
+              >
+                Catégorie :
+              </label>
+
+              <select
+                name="category"
+                id="category-plante"
+                required
+                class="w-full rounded-lg border border-green-200 px-3 py-2 outline-none focus:ring-2 focus:ring-green-500"
+              >
+                <option value="">Choisir une catégorie</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Aromatique">Aromatique</option>
+              </select>
+
+              <!-- Message d'erreur pour la catégorie -->
+              <p
+                id="category-error"
+                class="hidden text-red-600 text-sm mt-1"
+              ></p>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="exposition-plante"
+                class="block mb-2 text-sm font-medium text-green-800"
+              >
+                Exposition :
+              </label>
+
+              <select
+                name="exposition"
+                id="exposition-plante"
+                required
+                class="w-full rounded-lg border border-green-200 px-3 py-2 outline-none focus:ring-2 focus:ring-green-500"
+              >
+                <option value="">Choisir une exposition</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Lumière indirecte">Lumière indirecte</option>
+              </select>
+
+              <!-- Message d'erreur pour l'exposition -->
+              <p
+                id="exposition-error"
+                class="hidden text-red-600 text-sm mt-1"
+              ></p>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="quantite-plante"
+                class="block mb-2 text-sm font-medium text-green-800"
+              >
+                Quantité :
+              </label>
+
+              <input
+                type="number"
+                id="quantity-plante"
+                name="quantity"
+                min="1"
+                required
+                class="w-full rounded-lg border border-green-200 px-3 py-2 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <!-- Message d'erreur pour la quantité -->
+              <p
+                id="quantity-error"
+                class="hidden text-red-600 text-sm mt-1"
+              ></p>
+            </div>
+
+            <div class="mb-4">
+              <label
+                for="prix-plante"
+                class="block mb-2 text-sm font-medium text-green-800"
+              >
+                Prix :
+              </label>
+
+              <input
+                type="number"
+                id="prix-plante"
+                name="price"
+                min="0.01"
+                step="0.01"
+                required
+                class="w-full rounded-lg border border-green-200 px-3 py-2 outline-none focus:ring-2 focus:ring-green-500"
+              />
+              <!-- Message d'erreur pour le prix -->
+              <p id="prix-error" class="hidden text-red-600 text-sm mt-1"></p>
+            </div>
+            <!--step : Autoriser les nombres décimaux avec deux chiffres après la virgule -->
+
+            <div class="mb-4">
+              <label
+                for="image-plante"
+                class="block mb-2 text-sm font-medium text-green-800"
+              >
+                Image URL (facultatif)
+              </label>
+
+              <input
+                type="url"
+                id="image-plante"
+                name="image"
+                placeholder="https://exemple.com/plant.jpg"
+                class="w-full rounded-lg border border-green-200 px-3 py-2 outline-none focus:ring-2 focus:ring-green-500"
+              />
+
+              <!-- Message d'erreur pour l'image -->
+              <p id="image-error" class="hidden text-red-600 text-sm mt-1"></p>
+            </div>
+
+            <div class="flex justify-center">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center w-fit lg:w-1/5 min-w-max mx-auto whitespace-nowrap bg-green-800 hover:bg-green-900 text-white rounded-xl px-5 py-3 font-semibold transition"
+              >
+                Enregistrer la plante
+              </button>
+            </div>
+          </form>
+
           <!-- Liste des plantes -->
           <div
             id="plants-list"
@@ -330,5 +488,6 @@
         </div>
       </footer>
     </div>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

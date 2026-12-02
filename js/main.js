@@ -1,0 +1,213 @@
+import { plants, chargerPlantes } from "./plants.js";
+await chargerPlantes();
+const plantsList = document.getElementById("plants-list");
+const addPlantBtn = document.getElementById("add-plant");
+const formPlante = document.getElementById("form-plante");
+
+const inputNom = document.querySelector("#inputNom");
+const nomError = document.getElementById("nom-error");
+const categoryError = document.getElementById("category-error");
+const categoryPlante = document.getElementById("category-plante");
+const expositionPlante = document.getElementById("exposition-plante");
+const expositionError = document.getElementById("exposition-error");
+const quantityPlante = document.getElementById("quantity-plante");
+const quantityError = document.getElementById("quantity-error");
+const prixPlante = document.getElementById("prix-plante");
+const prixError = document.getElementById("prix-error");
+const imagePlante = document.getElementById("image-plante");
+const imageError = document.getElementById("image-error");
+
+// Règle de validation du nom
+const nomRegex = /^[\p{L}\s'’-]+$/u;
+
+function afficherPlantes() {
+  const cartesPlantes = plants.map((plant) => {
+    const article = document.createElement("article");
+    article.className =
+      "bg-white rounded-xl p-4 shadow-sm border border-green-100";
+
+    const titlePlant = document.createElement("h3");
+    titlePlant.className = "text-lg font-bold text-green-800 mb-2";
+    titlePlant.textContent = plant.name;
+
+    const image = document.createElement("img");
+    image.className = "w-full h-48 object-cover rounded-lg mb-3";
+    image.src = plant.image;
+    image.alt = plant.name;
+
+    article.appendChild(image);
+    article.appendChild(titlePlant);
+
+    // Ajouter la catégorie
+    const categoryPlant = document.createElement("p");
+    categoryPlant.textContent = plant.category;
+    article.appendChild(categoryPlant);
+
+    // Ajouter l'exposition
+    const expositionPlant = document.createElement("p");
+    expositionPlant.textContent = `Exposition : ${plant.exposition}`;
+    article.appendChild(expositionPlant);
+
+    // Ajouter la quantité
+    const quantityPlant = document.createElement("p");
+    quantityPlant.textContent = `Quantité : ${plant.quantity}`;
+    article.appendChild(quantityPlant);
+
+    // Ajouter le prix
+    const pricePlant = document.createElement("p");
+    pricePlant.textContent = `Prix : ${plant.price} DH`;
+    article.appendChild(pricePlant);
+    return article;
+  });
+
+  plantsList.replaceChildren(...cartesPlantes);
+}
+
+afficherPlantes();
+
+addPlantBtn.addEventListener("click", () => {
+  formPlante.classList.remove("hidden");
+});
+
+formPlante.addEventListener("submit", (event) => {
+    event.preventDefault();
+  
+  let formulaireValide = true;
+
+  if (!nomRegex.test(inputNom.value.trim())) {
+    nomError.textContent = "Le nom est invalide";
+    nomError.classList.remove("hidden");
+    formulaireValide = false;
+  } else {
+    nomError.classList.add("hidden");
+  }
+
+  if (categoryPlante.value === "") {
+    categoryError.textContent = "Sélectionnez une catégorie";
+    categoryError.classList.remove("hidden");
+    formulaireValide = false;
+  } else {
+    categoryError.classList.add("hidden");
+  }
+
+  if (expositionPlante.value === "") {
+    expositionError.textContent = "Sélectionnez une exposition";
+    expositionError.classList.remove("hidden");
+    formulaireValide = false;
+  } else {
+    expositionError.classList.add("hidden");
+  }
+
+  if (quantityPlante.value === "" || Number(quantityPlante.value) < 1) {
+    quantityError.textContent = "Entrez une quantité";
+    quantityError.classList.remove("hidden");
+    formulaireValide = false;
+  } else {
+    quantityError.classList.add("hidden");
+  }
+
+  if (prixPlante.value === "" || Number(prixPlante.value) < 0.01) {
+    prixError.textContent = "Entrez un prix";
+    prixError.classList.remove("hidden");
+    formulaireValide = false;
+  } else {
+    prixError.classList.add("hidden");
+  }
+
+  if (imagePlante.checkValidity()) {
+    imageError.classList.add("hidden");
+  } else {
+    imageError.textContent = "Entrez une URL correcte";
+    imageError.classList.remove("hidden");
+    formulaireValide = false;
+  }
+
+  if (!formulaireValide) {
+    return;
+  }
+
+  const planteExiste = plants.some((plant) => {
+   return  plant.name.trim().toLowerCase() === inputNom.value.trim().toLowerCase() 
+   && plant.category === categoryPlante.value
+   
+});
+
+if(planteExiste){
+ nomError.textContent="cette plante existe déjà dans cette catégorie"
+ nomError.classList.remove("hidden")
+ return
+}
+
+
+
+  const nouvellePlante = {
+    id: crypto.randomUUID(),
+    name: inputNom.value.trim(),
+    category: categoryPlante.value,
+    exposition: expositionPlante.value,
+    quantity: Number(quantityPlante.value),
+    price: Number(prixPlante.value),
+    image: imagePlante.value.trim(),
+  };
+
+  plants.push(nouvellePlante);
+  afficherPlantes();
+  // Vider le formulaire après l'ajout
+  formPlante.reset();
+});
+
+inputNom.addEventListener("input", () => {
+  if (!nomRegex.test(inputNom.value.trim())) {
+    nomError.textContent = "le nom est invalide";
+    nomError.classList.remove("hidden");
+  } else {
+    nomError.classList.add("hidden");
+  }
+});
+
+categoryPlante.addEventListener("change", () => {
+  if (categoryPlante.value === "") {
+    categoryError.textContent = "Sélectionnez une catégorie";
+    categoryError.classList.remove("hidden");
+  } else {
+    categoryError.classList.add("hidden");
+  }
+});
+
+expositionPlante.addEventListener("change", () => {
+  if (expositionPlante.value === "") {
+    expositionError.textContent = "Sélectionnez une exposition";
+    expositionError.classList.remove("hidden");
+  } else {
+    expositionError.classList.add("hidden");
+  }
+});
+
+quantityPlante.addEventListener("input", () => {
+  if (quantityPlante.value === "" || Number(quantityPlante.value) < 1) {
+    quantityError.textContent = "Entrez une quantité";
+    quantityError.classList.remove("hidden");
+  } else {
+    quantityError.classList.add("hidden");
+  }
+});
+
+prixPlante.addEventListener("input", () => {
+  if (prixPlante.value === "" || Number(prixPlante.value) < 0.01) {
+    prixError.textContent = "Entrez un prix";
+    prixError.classList.remove("hidden");
+  } else {
+    prixError.classList.add("hidden");
+  }
+});
+
+// checkValidity() : Vérifie si l'URL est valide, meme si le champ vide car l'image est facultative (sans required)
+
+imagePlante.addEventListener("input", () => {
+  if (imagePlante.checkValidity()) {
+    imageError.classList.add("hidden");
+  } else {
+    imageError.textContent = "Entrez une URL correcte";
+    imageError.classList.remove("hidden");
+  }
+});
