@@ -17,6 +17,7 @@ const prixError = document.getElementById("prix-error");
 const imagePlante = document.getElementById("image-plante");
 const imageError = document.getElementById("image-error");
 
+
 // Règle de validation du nom
 const nomRegex = /^[\p{L}\s'’-]+$/u;
 
@@ -57,6 +58,60 @@ function afficherPlantes() {
     const pricePlant = document.createElement("p");
     pricePlant.textContent = `Prix : ${plant.price} DH`;
     article.appendChild(pricePlant);
+
+    const actionDiv = document.createElement("div");
+    actionDiv.className = "flex gap-2 mt-3";
+    //button suprimer
+    const btnSuprimer = document.createElement("button");
+    btnSuprimer.textContent = "Supprimer";
+    btnSuprimer.dataset.id =plant.id ;
+    btnSuprimer.classList.add(
+      "flex-1",
+      "rounded-lg",
+      "border",
+      "border-red-200",
+      "bg-white",
+      "px-4",
+      "py-2",
+      "text-red-700",
+      "hover:bg-red-50",
+      "cursor-pointer"
+    );
+    
+    btnSuprimer.addEventListener("click",()=>{
+        const confirmation = confirm("voulez-vous vraiment supprimer cette plante ?");
+
+        if(confirmation=== true){
+            
+            const nouvellePlantes =plants.filter((plant)=>{
+                return btnSuprimer.dataset.id !== plant.id;
+            })
+
+            plants.splice(0,plants.length,...nouvellePlantes)
+        }
+        afficherPlantes()
+    })
+    
+    actionDiv.appendChild(btnSuprimer);
+    // button modifier
+    const btnModifier = document.createElement("button");
+    btnModifier.textContent = "Modifier";
+    btnModifier.dataset.id =plant.id;
+    btnModifier.classList.add(
+      "flex-1",
+      "rounded-lg",
+      "border",
+      "border-green-200",
+      "bg-white",
+      "px-4",
+      "py-2",
+      "text-green-700",
+      "hover:bg-green-50",
+      "cursor-pointer",
+    );
+    actionDiv.appendChild(btnModifier);
+
+    article.appendChild(actionDiv);
     return article;
   });
 
@@ -70,8 +125,8 @@ addPlantBtn.addEventListener("click", () => {
 });
 
 formPlante.addEventListener("submit", (event) => {
-    event.preventDefault();
-  
+  event.preventDefault();
+
   let formulaireValide = true;
 
   if (!nomRegex.test(inputNom.value.trim())) {
@@ -127,18 +182,17 @@ formPlante.addEventListener("submit", (event) => {
   }
 
   const planteExiste = plants.some((plant) => {
-   return  plant.name.trim().toLowerCase() === inputNom.value.trim().toLowerCase() 
-   && plant.category === categoryPlante.value
-   
-});
+    return (
+      plant.name.trim().toLowerCase() === inputNom.value.trim().toLowerCase() &&
+      plant.category === categoryPlante.value
+    );
+  });
 
-if(planteExiste){
- nomError.textContent="cette plante existe déjà dans cette catégorie"
- nomError.classList.remove("hidden")
- return
-}
-
-
+  if (planteExiste) {
+    nomError.textContent = "cette plante existe déjà dans cette catégorie";
+    nomError.classList.remove("hidden");
+    return;
+  }
 
   const nouvellePlante = {
     id: crypto.randomUUID(),
@@ -154,6 +208,8 @@ if(planteExiste){
   afficherPlantes();
   // Vider le formulaire après l'ajout
   formPlante.reset();
+  //masquer le formulaire après l'ajout
+  formPlante.classList.add("hidden")
 });
 
 inputNom.addEventListener("input", () => {
