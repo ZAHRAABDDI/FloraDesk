@@ -1,4 +1,5 @@
 import { plants, chargerPlantes } from "./plants.js";
+
 await chargerPlantes();
 const plantsList = document.getElementById("plants-list");
 const addPlantBtn = document.getElementById("add-plant");
@@ -17,6 +18,9 @@ const prixError = document.getElementById("prix-error");
 const imagePlante = document.getElementById("image-plante");
 const imageError = document.getElementById("image-error");
 
+const totalPlants = document.getElementById("total-plants"); // Récupérer l'élément HTML qui affiche le nombre total de plantes
+const totalQuantity = document.getElementById("total-quantity"); //affiche la quantité totale des plants
+const totalValue = document.getElementById("total-value"); //totale prix :affiche la valeur totale du stock
 
 // Règle de validation du nom
 const nomRegex = /^[\p{L}\s'’-]+$/u;
@@ -36,35 +40,43 @@ function afficherPlantes() {
     image.src = plant.image;
     image.alt = plant.name;
 
-    article.appendChild(image);
-    article.appendChild(titlePlant);
-
     // Ajouter la catégorie
     const categoryPlant = document.createElement("p");
     categoryPlant.textContent = plant.category;
-    article.appendChild(categoryPlant);
-
     // Ajouter l'exposition
     const expositionPlant = document.createElement("p");
     expositionPlant.textContent = `Exposition : ${plant.exposition}`;
-    article.appendChild(expositionPlant);
-
     // Ajouter la quantité
+    const quantityDiv =document.createElement("div")
     const quantityPlant = document.createElement("p");
     quantityPlant.textContent = `Quantité : ${plant.quantity}`;
-    article.appendChild(quantityPlant);
-
+    quantityDiv.append(quantityPlant);
+    if(plant.quantity<=5){
+    const  badgeCritique =document.createElement("span")
+    badgeCritique.textContent="Stock critique"
+    quantityDiv.append(badgeCritique)
+    quantityDiv.classList.add(
+      "flex",
+      "gap-8"
+    )
+    badgeCritique.classList.add(
+        "border",
+        "border-red-500",
+        "rounded-xl",
+        "px-2",
+        "text-red-600",
+        "bg-red-100"
+    )
+  }
     // Ajouter le prix
     const pricePlant = document.createElement("p");
     pricePlant.textContent = `Prix : ${plant.price} DH`;
-    article.appendChild(pricePlant);
-
     const actionDiv = document.createElement("div");
     actionDiv.className = "flex gap-2 mt-3";
     //button suprimer
     const btnSuprimer = document.createElement("button");
     btnSuprimer.textContent = "Supprimer";
-    btnSuprimer.dataset.id =plant.id ;
+    btnSuprimer.dataset.id = plant.id;
     btnSuprimer.classList.add(
       "flex-1",
       "rounded-lg",
@@ -75,28 +87,29 @@ function afficherPlantes() {
       "py-2",
       "text-red-700",
       "hover:bg-red-50",
-      "cursor-pointer"
+      "cursor-pointer",
     );
-    
-    btnSuprimer.addEventListener("click",()=>{
-        const confirmation = confirm("voulez-vous vraiment supprimer cette plante ?");
 
-        if(confirmation=== true){
-            
-            const nouvellePlantes =plants.filter((plant)=>{
-                return btnSuprimer.dataset.id !== plant.id;
-            })
+    btnSuprimer.addEventListener("click", () => {
+      const confirmation = confirm(
+        "voulez-vous vraiment supprimer cette plante ?",
+      );
 
-            plants.splice(0,plants.length,...nouvellePlantes)
-        }
-        afficherPlantes()
-    })
-    
+      if (confirmation === true) {
+        const nouvellePlantes = plants.filter((plant) => {
+          return btnSuprimer.dataset.id !== plant.id;
+        });
+
+        plants.splice(0, plants.length, ...nouvellePlantes);
+      }
+      afficherPlantes();
+    });
+
     actionDiv.appendChild(btnSuprimer);
     // button modifier
     const btnModifier = document.createElement("button");
     btnModifier.textContent = "Modifier";
-    btnModifier.dataset.id =plant.id;
+    btnModifier.dataset.id = plant.id;
     btnModifier.classList.add(
       "flex-1",
       "rounded-lg",
@@ -109,16 +122,39 @@ function afficherPlantes() {
       "hover:bg-green-50",
       "cursor-pointer",
     );
-    actionDiv.appendChild(btnModifier);
 
-    article.appendChild(actionDiv);
+    actionDiv.appendChild(btnModifier);
+    // append() : ajouter plusieurs éléments en même temps
+    article.append(
+      image,
+      titlePlant,
+      categoryPlant,
+      expositionPlant,
+      quantityDiv,
+      pricePlant,
+      actionDiv,
+    );
     return article;
   });
 
   plantsList.replaceChildren(...cartesPlantes);
+  actualiserKPIs();
 }
 
 afficherPlantes();
+
+// Mettre à jour les indicateurs statistiques du stock
+function actualiserKPIs() {
+  totalPlants.textContent = plants.length;
+  const sommeQuantites = plants.reduce(
+    (somme, plant) => somme + plant.quantity,
+    0,
+  );
+  totalQuantity.textContent = sommeQuantites;
+
+  const sommePrix = plants.reduce((acc, n) => (acc += n.quantity * n.price), 0);
+  totalValue.textContent = sommePrix;
+}
 
 addPlantBtn.addEventListener("click", () => {
   formPlante.classList.remove("hidden");
@@ -209,7 +245,7 @@ formPlante.addEventListener("submit", (event) => {
   // Vider le formulaire après l'ajout
   formPlante.reset();
   //masquer le formulaire après l'ajout
-  formPlante.classList.add("hidden")
+  formPlante.classList.add("hidden");
 });
 
 inputNom.addEventListener("input", () => {
