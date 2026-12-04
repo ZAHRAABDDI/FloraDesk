@@ -22,6 +22,9 @@ const totalPlants = document.getElementById("total-plants"); // Récupérer l'é
 const totalQuantity = document.getElementById("total-quantity"); //affiche la quantité totale des plants
 const totalValue = document.getElementById("total-value"); //totale prix :affiche la valeur totale du stock
 
+// Déclarer l'ID de la plante sélectionnée pour la modification
+let idPlanteAModifier = null;
+
 // Règle de validation du nom
 const nomRegex = /^[\p{L}\s'’-]+$/u;
 
@@ -47,27 +50,24 @@ function afficherPlantes() {
     const expositionPlant = document.createElement("p");
     expositionPlant.textContent = `Exposition : ${plant.exposition}`;
     // Ajouter la quantité
-    const quantityDiv =document.createElement("div")
+    const quantityDiv = document.createElement("div");
     const quantityPlant = document.createElement("p");
     quantityPlant.textContent = `Quantité : ${plant.quantity}`;
     quantityDiv.append(quantityPlant);
-    if(plant.quantity<=5){
-    const  badgeCritique =document.createElement("span")
-    badgeCritique.textContent="Stock critique"
-    quantityDiv.append(badgeCritique)
-    quantityDiv.classList.add(
-      "flex",
-      "gap-8"
-    )
-    badgeCritique.classList.add(
+    if (plant.quantity <= 5) {
+      const badgeCritique = document.createElement("span");
+      badgeCritique.textContent = "Stock critique";
+      quantityDiv.append(badgeCritique);
+      quantityDiv.classList.add("flex", "gap-8");
+      badgeCritique.classList.add(
         "border",
         "border-red-500",
         "rounded-xl",
         "px-2",
         "text-red-600",
-        "bg-red-100"
-    )
-  }
+        "bg-red-100",
+      );
+    }
     // Ajouter le prix
     const pricePlant = document.createElement("p");
     pricePlant.textContent = `Prix : ${plant.price} DH`;
@@ -106,6 +106,7 @@ function afficherPlantes() {
     });
 
     actionDiv.appendChild(btnSuprimer);
+
     // button modifier
     const btnModifier = document.createElement("button");
     btnModifier.textContent = "Modifier";
@@ -122,6 +123,24 @@ function afficherPlantes() {
       "hover:bg-green-50",
       "cursor-pointer",
     );
+
+    btnModifier.addEventListener("click", () => {
+      const planteSelectionnee = plants.find((plant) => {
+        return btnModifier.dataset.id === plant.id;
+      });
+      idPlanteAModifier = planteSelectionnee.id;
+      formPlante.classList.remove("hidden");
+      formPlante.scrollIntoView({ behavior: "smooth" });
+
+      inputNom.value = planteSelectionnee.name;
+      categoryPlante.value = planteSelectionnee.category;
+      expositionPlante.value = planteSelectionnee.exposition;
+      quantityPlante.value = planteSelectionnee.quantity;
+      prixPlante.value = planteSelectionnee.price;
+      imagePlante.value = planteSelectionnee.image;
+
+
+    });
 
     actionDiv.appendChild(btnModifier);
     // append() : ajouter plusieurs éléments en même temps
@@ -219,6 +238,7 @@ formPlante.addEventListener("submit", (event) => {
 
   const planteExiste = plants.some((plant) => {
     return (
+      plant.id !== idPlanteAModifier &&
       plant.name.trim().toLowerCase() === inputNom.value.trim().toLowerCase() &&
       plant.category === categoryPlante.value
     );
@@ -239,11 +259,28 @@ formPlante.addEventListener("submit", (event) => {
     price: Number(prixPlante.value),
     image: imagePlante.value.trim(),
   };
-
-  plants.push(nouvellePlante);
+  // Vérifier si l'utilisateur souhaite ajouter une nouvelle plante ou modifier une plante existante
+  if (idPlanteAModifier === null) {
+    plants.push(nouvellePlante);
+  } else {
+    // Un ID est enregistré : rechercher la position de la plante à modifier
+    const indexPlante = plants.findIndex((plant) => {
+      return (plant.id === idPlanteAModifier);
+    });
+    // Remplacer les anciennes informations par les nouvelles en conservant le même ID
+    plants[indexPlante] = {
+      ...nouvellePlante,
+      id: idPlanteAModifier,
+    };
+  }
+      // Actualiser les cartes après l'enregistrement
   afficherPlantes();
+  // Effacer l'ID de la plante modifiée pour pouvoir ajouter une nouvelle plante
+  idPlanteAModifier = null;
+
   // Vider le formulaire après l'ajout
   formPlante.reset();
+
   //masquer le formulaire après l'ajout
   formPlante.classList.add("hidden");
 });
