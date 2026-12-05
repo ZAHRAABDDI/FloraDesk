@@ -22,14 +22,26 @@ const totalPlants = document.getElementById("total-plants"); // Récupérer l'é
 const totalQuantity = document.getElementById("total-quantity"); //affiche la quantité totale des plants
 const totalValue = document.getElementById("total-value"); //totale prix :affiche la valeur totale du stock
 
+const searchInput =document.getElementById("search-plant")
+const  categoryFilter = document.getElementById("filter-category")
+const sortSelect  = document.getElementById("sort-plants")
+
+
 // Déclarer l'ID de la plante sélectionnée pour la modification
 let idPlanteAModifier = null;
 
 // Règle de validation du nom
 const nomRegex = /^[\p{L}\s'’-]+$/u;
 
-function afficherPlantes() {
-  const cartesPlantes = plants.map((plant) => {
+function afficherPlantes(list = plants) {
+
+   if(list.length === 0){
+    plantsList.textContent = "Aucune plante trouvée"
+    actualiserKPIs();
+    return 
+  }  
+
+  const cartesPlantes = list.map((plant) => {
     const article = document.createElement("article");
     article.className =
       "bg-white rounded-xl p-4 shadow-sm border border-green-100";
@@ -157,10 +169,49 @@ function afficherPlantes() {
   });
 
   plantsList.replaceChildren(...cartesPlantes);
-  actualiserKPIs();
+   actualiserKPIs();
+ 
 }
 
+function actualiserAffichage(){
+  const recherche = searchInput.value.toLowerCase();
+  const categorySelectioner = categoryFilter.value
+  
+  const plantesFiltrees =plants.filter((plant)=>{
+    return(
+      
+      (plant.name.toLowerCase().includes(recherche) || 
+      plant.scientificName.toLowerCase().includes(recherche))&&
+     ( categorySelectioner === "" || plant.category === categorySelectioner) // Vérifie si la catégorie sélectionnée correspond à celle de la plante trouvée dans la recherche
+    )
+  })
+  
+  if(sortSelect.value === "name-asc"){
+  plantesFiltrees.sort((a,b)=> a.name.localeCompare(b.name))
+  }
+  if(sortSelect.value === "name-desc"){
+    plantesFiltrees.sort((a,b)=> b.name.localeCompare(a.name))
+
+  }
+  if(sortSelect.value === "price-asc"){
+    plantesFiltrees.sort((a,b) => a.price-b.price)
+  }
+  if(sortSelect.value=== "price-desc"){
+    plantesFiltrees.sort((a,b) => b.price-a.price)
+  }
+  if(sortSelect.value === "quantity"){
+    plantesFiltrees.sort((a,b)=> a.quantity - b.quantity)
+  }
+
+  afficherPlantes(plantesFiltrees)
+} 
+
+
 afficherPlantes();
+searchInput.addEventListener("input",actualiserAffichage)
+categoryFilter.addEventListener("change",actualiserAffichage)
+sortSelect.addEventListener("change",actualiserAffichage)
+
 
 // Mettre à jour les indicateurs statistiques du stock
 function actualiserKPIs() {
