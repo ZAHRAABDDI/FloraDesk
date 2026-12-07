@@ -328,6 +328,7 @@ formPlante.addEventListener("submit", (event) => {
   // Vérifier si l'utilisateur souhaite ajouter une nouvelle plante ou modifier une plante existante
   if (idPlanteAModifier === null) {
     plants.push(nouvellePlante);
+    erreurChargement = false;
   } else {
     // Un ID est enregistré : rechercher la position de la plante à modifier
     const indexPlante = plants.findIndex((plant) => {

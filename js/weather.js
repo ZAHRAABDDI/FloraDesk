@@ -7,18 +7,17 @@ const precipitation = document.querySelector("#precipitation");
 const weatherAdvice = document.querySelector("#weather-advice");
 const weatherLoading = document.querySelector("#weather-loading");
 const weatherError = document.querySelector("#weather-error");
-const weatherResult = document.querySelector("#weather-result")
 
+const weatherResult = document.querySelector("#weather-result");
 
 const cityURL = "https://geocoding-api.open-meteo.com/v1/search?name=";
 async function getUserData(cityName) {
+  // Masquer les anciens résultats météo avant une nouvelle recherche
+  weatherResult.classList.add("hidden");
+  // Masquer le message d'erreur si la ville est trouvée
+  weatherError.classList.add("hidden");
 
-    // Masquer les anciens résultats météo avant une nouvelle recherche
-    weatherResult.classList.add("hidden"); 
-    // Masquer le message d'erreur si la ville est trouvée
-    weatherError.classList.add("hidden");
-
-   // Afficher le loader
+  // Afficher le loader
   weatherLoading.textContent = "Chargement de la météo...";
   weatherLoading.classList.remove("hidden");
 
@@ -30,7 +29,9 @@ async function getUserData(cityName) {
       throw new Error(`http error : ${response.status}`);
     }
     const data = await response.json();
-     // Vérifier si la ville existe
+
+    // Vérifier si la ville existe
+
     if (!data.results || data.results.length === 0) {
       weatherError.textContent = "ville introuvable";
       weatherError.classList.remove("hidden");
@@ -47,14 +48,16 @@ async function getUserData(cityName) {
     }
     const weatherData = await weatherResponse.json();
 
-     // Récupérer les données météo actuelles
+    // Récupérer les données météo actuelles
+
     const current = weatherData.current;
 
     const temperatureValue = current.temperature_2m;
     const windValue = current.wind_speed_10m;
     const precipitationValue = current.precipitation;
 
-     // Afficher les données météo
+    // Afficher les données météo
+
     temperature.textContent = `${temperatureValue} °C`;
     wind.textContent = `${windValue} km/h`;
     precipitation.textContent = `${precipitationValue} mm`;
@@ -77,7 +80,6 @@ async function getUserData(cityName) {
 
     // Afficher les nouvelles données après le succès
     weatherResult.classList.remove("hidden");
-
   } catch (error) {
     weatherError.textContent = "Erreur lors du chargement de la météo ";
     weatherError.classList.remove("hidden");
