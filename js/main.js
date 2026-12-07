@@ -1,6 +1,7 @@
 import { plants, chargerPlantes } from "./plants.js";
+import "./weather.js";
 
-await chargerPlantes();
+
 const plantsList = document.getElementById("plants-list");
 const addPlantBtn = document.getElementById("add-plant");
 const formPlante = document.getElementById("form-plante");
@@ -27,6 +28,14 @@ const  categoryFilter = document.getElementById("filter-category")
 const sortSelect  = document.getElementById("sort-plants")
 
 
+let erreurChargement = false;
+
+try {
+    await chargerPlantes();
+} catch (error) {
+    erreurChargement = true;
+}
+
 // Déclarer l'ID de la plante sélectionnée pour la modification
 let idPlanteAModifier = null;
 
@@ -34,13 +43,17 @@ let idPlanteAModifier = null;
 const nomRegex = /^[\p{L}\s'’-]+$/u;
 
 function afficherPlantes(list = plants) {
+  
+  if (erreurChargement) {
+    plantsList.textContent = "Impossible de charger les plantes.";
 
-   if(list.length === 0){
-    plantsList.textContent = "Aucune plante trouvée"
-    actualiserKPIs();
-    return 
+}else if(plants.length === 0){
+    plantsList.textContent = "Aucune plante disponible pour le moment" 
   }  
-
+  else if(list.length === 0){
+    plantsList.textContent = "Aucun résultat ne correspond à votre recherche"
+  }
+  else {
   const cartesPlantes = list.map((plant) => {
     const article = document.createElement("article");
     article.className =
@@ -167,9 +180,9 @@ function afficherPlantes(list = plants) {
     );
     return article;
   });
-
   plantsList.replaceChildren(...cartesPlantes);
-   actualiserKPIs();
+}
+  actualiserKPIs();
  
 }
 
@@ -202,6 +215,8 @@ function actualiserAffichage(){
   if(sortSelect.value === "quantity"){
     plantesFiltrees.sort((a,b)=> a.quantity - b.quantity)
   }
+  
+  
 
   afficherPlantes(plantesFiltrees)
 } 
@@ -391,3 +406,33 @@ imagePlante.addEventListener("input", () => {
     imageError.classList.remove("hidden");
   }
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
