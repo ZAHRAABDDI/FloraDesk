@@ -7,6 +7,7 @@ const precipitation = document.querySelector("#precipitation");
 const weatherAdvice = document.querySelector("#weather-advice");
 const weatherLoading = document.querySelector("#weather-loading");
 const weatherError = document.querySelector("#weather-error");
+
 const weatherResult = document.querySelector("#weather-result");
 
 const cityURL = "https://geocoding-api.open-meteo.com/v1/search?name=";
@@ -28,7 +29,9 @@ async function getUserData(cityName) {
       throw new Error(`http error : ${response.status}`);
     }
     const data = await response.json();
+
     // Vérifier si la ville existe
+
     if (!data.results || data.results.length === 0) {
       weatherError.textContent = "ville introuvable";
       weatherError.classList.remove("hidden");
@@ -46,6 +49,7 @@ async function getUserData(cityName) {
     const weatherData = await weatherResponse.json();
 
     // Récupérer les données météo actuelles
+
     const current = weatherData.current;
 
     const temperatureValue = current.temperature_2m;
@@ -53,6 +57,7 @@ async function getUserData(cityName) {
     const precipitationValue = current.precipitation;
 
     // Afficher les données météo
+
     temperature.textContent = `${temperatureValue} °C`;
     wind.textContent = `${windValue} km/h`;
     precipitation.textContent = `${precipitationValue} mm`;
