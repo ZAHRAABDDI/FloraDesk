@@ -1,7 +1,7 @@
 import { plants, chargerPlantes } from "./plants.js";
+import "./weather.js";
 
 
-console.log(plants);
 const plantsList = document.getElementById("plants-list");
 const addPlantBtn = document.getElementById("add-plant");
 const formPlante = document.getElementById("form-plante");
@@ -406,6 +406,16 @@ imagePlante.addEventListener("input", () => {
     imageError.classList.remove("hidden");
   }
 });
+
+
+
+
+
+
+
+
+
+
 
 
 
