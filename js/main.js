@@ -65,9 +65,9 @@ function afficherPlantes(list = plants) {
 
     const image = document.createElement("img");
     image.className = "w-full h-48 object-cover rounded-lg mb-3";
-    image.src = plant.image;
+    image.src = plant.image?.trim() || "images/no-image.png";
     image.alt = plant.name;
-
+   
     // Ajouter la catégorie
     const categoryPlant = document.createElement("p");
     categoryPlant.textContent = plant.category;
@@ -92,6 +92,9 @@ function afficherPlantes(list = plants) {
         "text-red-600",
         "bg-red-100",
       );
+      
+
+      
     }
     // Ajouter le prix
     const pricePlant = document.createElement("p");
@@ -327,7 +330,7 @@ formPlante.addEventListener("submit", (event) => {
   };
   // Vérifier si l'utilisateur souhaite ajouter une nouvelle plante ou modifier une plante existante
   if (idPlanteAModifier === null) {
-    plants.push(nouvellePlante);
+    plants.unshift(nouvellePlante);
     erreurChargement = false;
   } else {
     // Un ID est enregistré : rechercher la position de la plante à modifier
