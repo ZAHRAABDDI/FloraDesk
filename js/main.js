@@ -1,4 +1,5 @@
 import { plants, chargerPlantes } from "./plants.js";
+
 import "./weather.js";
 
 
@@ -32,6 +33,7 @@ let erreurChargement = false;
 
 try {
     await chargerPlantes();
+    // window.plants = plants;
 } catch (error) {
     erreurChargement = true;
 }
@@ -234,6 +236,7 @@ sortSelect.addEventListener("change",actualiserAffichage)
 // Mettre à jour les indicateurs statistiques du stock
 function actualiserKPIs() {
   totalPlants.textContent = plants.length;
+
   const sommeQuantites = plants.reduce(
     (somme, plant) => somme + plant.quantity,
     0,
@@ -413,14 +416,20 @@ imagePlante.addEventListener("input", () => {
 
 
 
+// Calcule le prix moyen des plantes d'une catégorie (category) donnée, puis affiche ce résultat dans une card intitulée « Prix moyen ». Si l'inventaire est vide,
 
 
 
-
-
-
-
-
+function moyenplant(plants,category){
+  let somme = 0
+  const plantMap = plants.forEach(plant => {
+   if(plant.category ===category) {
+    somme +=plant.price
+    const moyenne = somme /plantMap.length
+   }
+  });
+}
+console.log(moyenplant())
 
 
 

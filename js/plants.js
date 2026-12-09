@@ -21,5 +21,9 @@ categories.forEach((category) => {
 
     plants.push(...plantesCategorie);
 });
-    //  console.log(plants.length);
+   
 }
+
+
+
+
