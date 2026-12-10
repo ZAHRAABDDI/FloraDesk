@@ -416,22 +416,6 @@ imagePlante.addEventListener("input", () => {
 
 
 
-// Calcule le prix moyen des plantes d'une catégorie (category) donnée, puis affiche ce résultat dans une card intitulée « Prix moyen ». Si l'inventaire est vide,
-
-
-
-function moyenplant(plants,category){
-  let somme = 0
-  const plantMap = plants.forEach(plant => {
-   if(plant.category ===category) {
-    somme +=plant.price
-    const moyenne = somme /plantMap.length
-   }
-  });
-}
-console.log(moyenplant())
-
-
 
 
 
